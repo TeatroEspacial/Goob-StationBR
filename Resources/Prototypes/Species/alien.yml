@@ -12,5 +12,5 @@
   sprites: MobAbductorSprites
   markingLimits: MobHumanMarkingLimits
   dollPrototype: MobAbductorDummy
-  skinColoration: NoColor
+  skinColoration: HumanToned
   defaultSkinTone: "#BFC2C7"

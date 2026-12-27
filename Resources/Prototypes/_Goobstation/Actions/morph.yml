@@ -41,7 +41,7 @@
   - type: Action
     icon:
       sprite: Objects/Devices/chameleon_projector.rsi
-      state: morph
+      state: icon
   - type: InstantAction
     event: !type:UnMorphActionEvent
 
@@ -52,8 +52,8 @@
   description: Attempt to eat an item or creature, increasing your biomass.
   components:
   - type: Action
-    icon: { sprite : Interface/Actions/devour.rsi, state: morph }
-    iconOn: { sprite : Interface/Actions/devour.rsi, state: morph-on }
+    icon: { sprite : Interface/Actions/devour.rsi, state: icon }
+    iconOn: { sprite : Interface/Actions/devour.rsi, state: icon-on }
     itemIconStyle: BigAction
     priority: 1
   - type: TargetAction

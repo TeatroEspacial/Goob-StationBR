@@ -7,7 +7,7 @@
   prototype: MobMonkey
   sprites: MobMonkeySprites
   dollPrototype: MobMonkeyDummy
-  skinColoration: NoColor
+  skinColoration: TintedHues
   defaultSkinTone: "#ffffff"
   markingLimits: MobMonkeyMarkingLimits
 
