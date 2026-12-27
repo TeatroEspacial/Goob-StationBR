@@ -1,14 +1,7 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Krispy_Lime <151007654+Krispy-Lime@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-# SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: microwaveMealRecipe
   id: RecipeLollypop
-  name: lollypop recipe
   result: FoodSnackLollypop
   time: 5
   solids:
@@ -18,7 +11,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFreedomCheeseBlock
-  name: freedom cheese recipe
   result: FoodFreedomCheeseBlock
   time: 5
   solids:
@@ -27,7 +19,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFriedVoxL
-  name: 'fried "chicken" recipe'
   result: FoodMeatVoxFried
   time: 10
   solids:
@@ -35,7 +26,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFriedVoxR
-  name: 'fried "chicken" recipe'
   result: FoodMeatVoxFried
   time: 10
   solids:
@@ -43,7 +33,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeChudBurger
-  name: nothing burger recipe
   result: FoodBurgerChud
   time: 10
   group: Savory
@@ -55,9 +44,76 @@
 
 - type: microwaveMealRecipe
   id: RecipeMothdog
-  name: mothdog recipe
   result: FoodSnackMothdog
   time: 5
   group: Savory
   solids:
     HeadMoth: 1
+
+- type: microwaveMealRecipe
+  id: RecipeCottonPizzaHot
+  result: FoodPizzaCottonHot
+  time: 30
+  group: Moth
+  solids:
+    FoodDoughCottonFlat: 1
+    PyrottonBol: 4
+
+- type: microwaveMealRecipe
+  id: RecipeColdBurger
+  result: FoodBurgerCold
+  time: 10
+  group: Savory
+  solids:
+    FoodBreadBun: 1
+    FoodMeat: 1
+    FoodChillyPepper: 3
+
+- type: microwaveMealRecipe
+  id: RecipeHotColdBurger
+  result: FoodBurgerHotCold
+  time: 10
+  group: Savory
+  solids:
+    FoodBreadBun: 1
+    FoodMeat: 1
+    FoodChiliPepper: 2
+    FoodChillyPepper: 2
+
+- type: microwaveMealRecipe
+  id: RecipeColdChiliAlt
+  result: FoodSoupChiliCold
+  time: 20
+  group: Soup
+  solids:
+    FoodBowlBig: 1
+    FoodChillyPepper: 1
+    FoodMeatCutlet: 1
+    FoodOnionSlice: 1
+    FoodTomato: 1
+
+- type: microwaveMealRecipe
+  id: RecipeHotColdChili
+  result: FoodSoupChiliHotCold
+  time: 20
+  group: Soup
+  solids:
+    FoodBowlBig: 1
+    FoodChiliPepper: 1
+    FoodChillyPepper: 1
+    FoodMeatCutlet: 1
+    FoodOnionSlice: 1
+    FoodTomato: 1
+
+- type: microwaveMealRecipe
+  id: RecipeNuggetBox
+  result: FoodBoxNugget
+  time: 15
+  group: Savory
+  solids:
+    MaterialCardboard1: 1
+  reagents:
+    UncookedAnimalProteins: 9
+    Fat: 9
+    Flour: 5
+    TableSalt: 2.5

@@ -1,13 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 BeBright <98597725+be1bright@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 BeBright <98597725+bebr3ght@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 MarkerWicker <markerWicker@proton.me>
-# SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-# SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-# SPDX-FileCopyrightText: 2025 Ted Lukin <66275205+pheenty@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
@@ -120,11 +110,83 @@
     rules: ghost-role-information-silicon-rules
     raffle:
       settings: default
-    requirements: # Goobstation - ghost roles requirements
-    - !type:RoleTimeRequirement
-      role: JobBorg
-      time: 3600 #1 hour
+    job: Borg
   - type: GhostTakeoverAvailable
+
+# S.E.C. cyborg
+- type: entity
+  id: BorgChassisSEC
+  parent: BaseBorgChassisNT
+  name: S.E.C. cyborg
+  description: A security enforcement cyborg, purpose-built to uphold Space Law.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Mobs/Silicon/sec_chassis.rsi
+    layers:
+    - state: sec
+      map: ["enum.BorgVisualLayers.Body", "movement"]
+    - state: sec_e_r
+      map: ["enum.BorgVisualLayers.Light"]
+      shader: unshaded
+      visible: false
+    - state: sec_l
+      shader: unshaded
+      map: ["light","enum.BorgVisualLayers.LightStatus"]
+      visible: false
+  - type: BorgChassis
+    maxModules: 5
+    moduleWhitelist:
+      tags:
+      - BorgModuleGeneric
+      - BorgModuleSEC
+    hasMindState: sec_e
+    noMindState: sec_e_r
+  - type: BorgTransponder
+    sprite:
+      sprite: _Goobstation/Mobs/Silicon/sec_chassis.rsi
+      state: sec
+    name: S.E.C. cyborg
+  - type: SiliconLawProvider
+    laws: SECborgLawset
+  - type: ActionGrant
+    actions:
+    - ActionHailer
+  - type: ContainerFill
+    containers:
+      borg_brain:
+      - PositronicBrain
+      borg_module:
+      - BorgModuleTool
+      - BorgModuleSECNonLethal
+      - BorgModuleSECLethal
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellHigh
+  - type: IntrinsicRadioTransmitter
+    channels:
+    - Binary
+    - Common
+    - Science
+    - Security
+  - type: ActiveRadio
+    channels:
+    - Binary
+    - Common
+    - Science
+    - Security
+  - type: Hailer
+
+# Generic - Omu
+- type: entity
+  id: BorgChassisGenericBugborg
+  parent: BorgChassisGeneric
+  name: bugborg generic cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: generic_bugborg
 
 # Mining
 - type: entity
@@ -190,6 +252,24 @@
   - type: BorgSwitchableSubtype
     borgSubtype: mining_noble
 
+- type: entity #Omu stuff
+  id: BorgChassisMiningBugborg
+  parent: BorgChassisMining
+  name: bugborg mining cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: mining_bugborg
+
+- type: entity #Omu stuff
+  id: BorgChassisMiningBugborgBag
+  parent: BorgChassisMining
+  name: bugborg bagged mining cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: mining_bugborgbag
+
 # Engineer
 - type: entity
   id: BorgChassisEngineerBasic
@@ -244,6 +324,42 @@
   components:
   - type: BorgSwitchableSubtype
     borgSubtype: engineer_rover
+
+- type: entity # Omu stuff
+  id: BorgChassisEngineerBugborg
+  parent: BorgChassisEngineer
+  name: bug engineer cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: engineer_bugborg
+
+- type: entity # Omu stuff
+  id: BorgChassisEngineerBugborgBag
+  parent: BorgChassisEngineer
+  name: bug engineer cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: engineer_bag_bugborg
+
+- type: entity # Omu stuff
+  id: BorgChassisEngineerBugborgAtmos
+  parent: BorgChassisEngineer
+  name: bug engineer cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: engineer_atmos_bugborg
+
+- type: entity # Omu stuff
+  id: BorgChassisEngineerBugborgAtmosBag
+  parent: BorgChassisEngineer
+  name: bug engineer cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: engineer_atmos_bag_bugborg
 
 # Janitor
 - type: entity
@@ -308,6 +424,24 @@
   components:
   - type: BorgSwitchableSubtype
     borgSubtype: janitor_rover
+
+- type: entity # Omu stuff
+  id: BorgChassisJanitorBugborg
+  parent: BorgChassisJanitor
+  name: bugborg janitor cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: janitor_bugborg
+
+- type: entity # Omu stuff
+  id: BorgChassisJanitorBugborgCentipede
+  parent: BorgChassisJanitor
+  name: bugborg centipede janitor cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: janitor_bugcentipede
 
 # Medical
 - type: entity
@@ -382,6 +516,24 @@
   - type: BorgSwitchableSubtype
     borgSubtype: medical_rover
 
+- type: entity # Omu stuff
+  id: BorgChassisMedicalBugborg
+  parent: BorgChassisMedical
+  name: bugborg medical cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: medical_bugborg
+
+- type: entity #Omu stuff
+  id: BorgChassisMedicalBugborgCybersun
+  parent: BorgChassisMedical
+  name: bugborg cybersun medical cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: medical_bugcybersun
+
 # Service
 - type: entity
   id: BorgChassisServiceStandart
@@ -454,3 +606,30 @@
   components:
   - type: BorgSwitchableSubtype
     borgSubtype: service_rover
+
+- type: entity # Omu stuff
+  id: BorgChassisServiceSlenderbug
+  parent: BorgChassisService
+  name: slenderbug service cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: service_slenderbug
+
+- type: entity # Omu stuff
+  id: BorgChassisServiceBugtractor
+  parent: BorgChassisService
+  name: bugtractor service cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: service_bugtractor
+
+- type: entity #Omu stuff
+  id: BorgChassisServiceBugdj
+  parent: BorgChassisService
+  name: bugdj service cyborg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: service_bugdj

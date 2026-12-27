@@ -1,7 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aidenkrz <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Ark <189933909+ark1368@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: body
@@ -16,6 +12,7 @@
       organs:
         brain: OrganHumanBrain
         eyes: OrganHumanEyes
+        tongue: OrganHumanTongue
     chest:
       part: ChestChitinid
       connections: # Goobstation - fix some species having their hands the wrong way around
@@ -35,6 +32,7 @@
         stomach: OrganChitinidStomach
         liver: OrganChitinidLiver
         kidneys: OrganHumanKidneys
+        butt: Butt # Goob
     right arm:
       part: RightArmChitinid
       connections:

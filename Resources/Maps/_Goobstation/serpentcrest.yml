@@ -85039,7 +85039,7 @@ entities:
     - type: Transform
       pos: -46.72189,-33.300808
       parent: 2
-- proto: EnergyChemDispenser
+- proto: ChemDispenser
   entities:
   - uid: 595
     components:
@@ -133199,7 +133199,8 @@ entities:
       pos: -65.5,38.5
       parent: 2
     - type: PTL
-      active: True
+      inputEnabled: True
+      outputEnabled: True
 - proto: MagazineBoxPistolPractice
   entities:
   - uid: 4820

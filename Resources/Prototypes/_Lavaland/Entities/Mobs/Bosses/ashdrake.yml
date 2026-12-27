@@ -1,8 +1,9 @@
 - type: entity
   name: ash drake
-  id: LavalandBossAshDrake
+  id: MobMegafaunaAshDrake
   parent: LavalandMobBase
   description: Guardian of the Necropolis.
+  suffix: DO NOT MAP, UNFINISHED
   components:
   - type: Physics
     bodyType: KinematicController
@@ -37,11 +38,10 @@
         Base: dragon
       Dead:
         Base: dragon_dead
-  - type: ProjectileBatteryAmmoProvider
-    proto: ProjectileFireball
+  - type: BatteryAmmoProvider
+    proto: ProjectileDragonsBreath
     fireCost: 50
   - type: BatterySelfRecharger
-    autoRecharge: true
     autoRechargeRate: 50
   - type: Battery
     maxCharge: 1000
@@ -78,7 +78,7 @@
       amount: 1
   - type: Damageable
     damageContainer: Inorganic
-    damageModifierSet: Hierophant
+    damageModifierSet: Megafauna
   - type: TileMovement
   - type: BossMusic
     soundId: AshDrake

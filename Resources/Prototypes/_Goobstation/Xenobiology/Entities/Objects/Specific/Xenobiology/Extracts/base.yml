@@ -13,10 +13,17 @@
       state: core
       color: "#828282"
   - type: Appearance
+  - type: Extractable
+    grindableSolutionName: food
   - type: SolutionContainerManager
     solutions:
       extract:
         maxVol: 100
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Slime
+          Quantity: 5
   - type: InjectableSolution
     solution: extract
   - type: DrawableSolution
@@ -25,7 +32,7 @@
     solution: extract
   - type: SlimeExtract
   - type: Reactive
-    oneUnitReaction: true
+    scaleOverride: 1
   - type: StatusEffects # used for jittering and stuff
     allowed:
     - Jitter

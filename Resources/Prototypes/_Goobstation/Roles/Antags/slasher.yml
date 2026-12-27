@@ -16,12 +16,9 @@
     description: ghost-role-information-slasher-description
     rules: ghost-role-information-antagonist-rules
     mindRoles:
-    - MindRoleGhostRoleSoloAntagonist
+    - MindRoleGhostRoleSoloAntagonistGoob
     raffle:
       settings: default
-    requirements:
-    - !type:OverallPlaytimeRequirement
-      time: 18000 #5 hours
   - type: Sprite
     sprite: Markers/jobs.rsi
     layers:
@@ -33,12 +30,10 @@
   id: SlasherGear
   equipment:
     jumpsuit: ClothingUniformSlasher
-    back: ClothingBackpackSatchel
     head: ClothingHeadHatSlasherMask
     gloves: ClothingHandsSlasherGloves
     outerClothing: ClothingOuterSlasherApron
     shoes: ClothingShoesSlasher
-    id: AgentIDCard
 
 - type: startingGear
   id: SlasherGearSpring
@@ -112,6 +107,13 @@
     jumpsuit: ClothingUniformSlasherHockey
     head: ClothingMaskSlasherHockey
     outerClothing: ClothingOuterSlasherHockey
+
+- type: startingGear
+  id: SlasherGearBoogeyman
+  equipment:
+    jumpsuit: ClothingUniformSlasherBoogeyman
+    head: ClothingHeadHatSlasherMaskBoogeyman
+    shoes: ClothingShoesSlasher
 
 - type: entity
   categories: [ HideSpawnMenu, Spawner ]

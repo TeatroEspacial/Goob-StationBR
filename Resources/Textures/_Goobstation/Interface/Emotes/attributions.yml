@@ -1,10 +1,3 @@
-# SPDX-FileCopyrightText: 2024 BombasterDS <115770678+BombasterDS@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-# SPDX-FileCopyrightText: 2025 loltart <lo1tartyt@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Attempted to keep the files in alphabetical order so its easier to audit.
@@ -109,3 +102,23 @@
   license: "CC-BY-SA-3.0"
   copyright: "Made by Rouge2t7"
   source: "https://github.com/Sarahon"
+
+- files: ["wave.png", "wink.png", "look.png"]
+  license: "CC-BY-SA-4.0"
+  copyright: "Created by Kandiyaki for Impstation, taken from https://github.com/impstation/imp-station-14/tree/42ee0672b1358d6b437055fa79f83a5732bf6e29/Resources/Textures/_Impstation/Interface/Emotes"
+  source: "https://github.com/impstation/imp-station-14"
+
+- files: ["hand.png", "knucklecrack.png", "general.png"]
+  license: "CC-BY-SA-4.0"
+  copyright: "Created by crocodilecarousel (github) for Impstation, taken from https://github.com/impstation/imp-station-14/tree/42ee0672b1358d6b437055fa79f83a5732bf6e29/Resources/Textures/_Impstation/Interface/Emotes"
+  source: "https://github.com/impstation/imp-station-14"
+
+- files: ["surrender.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation at https://github.com/tgstation/tgstation/blob/e17788d28d792da693260bd845ab953dc6b2a91e/icons/hud/screen_alert.dmi"
+  source: "https://github.com/tgstation/tgstation"
+
+- files: ["slapglove.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation at https://github.com/tgstation/tgstation/blob/3eaa8af493fd4c1abfa057265f026aafa658c97a/icons/effects/effects.dmi"
+  source: "https://github.com/tgstation/tgstation"

@@ -1,13 +1,3 @@
-// SPDX-FileCopyrightText: 2024 Milon <milonpl.git@proton.me>
-// SPDX-FileCopyrightText: 2024 Skubman <ba.fallaria@gmail.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 Tobias Berger <toby@tobot.dev>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
@@ -104,6 +94,7 @@ public sealed partial class NanoChatUiFragment : BoxContainer
         };
 
         MessageInput.OnTextEntered += _ => SendMessage(); // Send message when pressing enter
+        GoobSetupMoney(); // Goob
         SendButton.OnPressed += _ => SendMessage();
         DeleteChatButton.OnPressed += _ => DeleteCurrentChat();
     }
@@ -117,6 +108,9 @@ public sealed partial class NanoChatUiFragment : BoxContainer
 
     private void SendMessage()
     {
+        if (GoobTrySendMoney()) // Goob
+            return;
+
         var activeChat = _pendingChat ?? _currentChat;
         if (activeChat == null || string.IsNullOrWhiteSpace(MessageInput.Text))
             return;
@@ -242,6 +236,7 @@ public sealed partial class NanoChatUiFragment : BoxContainer
         {
             var messageBubble = new NanoChatMessageBubble();
             messageBubble.SetMessage(message, message.SenderId == _ownNumber);
+            GoobSetupBubble(messageBubble); // Goob
             MessageList.AddChild(messageBubble);
 
             // Add spacing between messages

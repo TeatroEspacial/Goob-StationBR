@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Roudenn <romabond091@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # This should be on every other fishing table
@@ -61,6 +58,11 @@
     - id: FishSilver
     - id: FishTropicalSun
     - id: FishTropical
+    - id: FishArmorfish
+    - id: FishGunnerJellyfish
+    - id: FishSquid
+    - id: FishMoonfish
+      weight: 0.5
 
 # Items from Water
 - type: entityTable

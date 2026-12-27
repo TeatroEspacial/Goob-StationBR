@@ -1,12 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aidenkrz <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Fishbait <Fishbait@git.ml>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 fishbait <gnesse@gmail.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-// SPDX-FileCopyrightText: 2025 unknown <Administrator@DESKTOP-PMRIVVA.kommune.indresogn.no>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Shared.Prototypes;
@@ -26,6 +17,27 @@ public sealed partial class BingleComponent : Component
     public EntityUid? MyPit;
     [DataField]
     public EntProtoId? UpgradedID;
+
+    /// <summary>
+    /// Will receive SeethingComponent if valid whitelist passing entity is within this range.
+    /// </summary>
+    [DataField]
+    public float RageRange = 12f;
+
+    [DataField]
+    public TimeSpan RageCheckInterval = TimeSpan.FromSeconds(5);
+
+    /// <summary>
+    /// Component added when nearby valid whitelist passing entity.
+    /// </summary>
+    [DataField]
+    public ComponentRegistry CompToAdd = new();
+
+    /// <summary>
+    /// If false don't link to pit and don't spawn a pit.
+    /// </summary>
+    [DataField]
+    public bool LinkToPit = true;
 }
 
 [Serializable, NetSerializable]

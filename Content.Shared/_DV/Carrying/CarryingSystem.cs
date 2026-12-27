@@ -1,13 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._DV.Polymorph;
@@ -35,6 +25,9 @@ using Content.Shared.Throwing;
 using Content.Shared.Verbs;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
+using Robust.Shared.Timing; // Goob edit
+using Content.Goobstation.Common.Carrying; // Goob
+using Content.Goobstation.Common.Emoting; // Goob
 using System.Numerics;
 using Content.Shared._EinsteinEngines.Contests;
 using Content.Shared.Hands.EntitySystems;
@@ -42,7 +35,7 @@ using Content.Shared.Mind.Components;
 
 namespace Content.Shared._DV.Carrying;
 
-public sealed class CarryingSystem : EntitySystem
+public sealed partial class CarryingSystem : EntitySystem // Goob
 {
     [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly CarryingSlowdownSystem _slowdown = default!;
@@ -57,12 +50,13 @@ public sealed class CarryingSystem : EntitySystem
     [Dependency] private readonly SharedVirtualItemSystem  _virtualItem = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly ContestsSystem _contests = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<CarriableComponent, GetVerbsEvent<AlternativeVerb>>(AddCarryVerb);
+        SubscribeLocalEvent<CarriableComponent, GetEmoteInteractionsEvent>(OnGetEmoteInteractions); // Goob
         SubscribeLocalEvent<CarryingComponent, GetVerbsEvent<InnateVerb>>(AddInsertCarriedVerb);
         SubscribeLocalEvent<CarryingComponent, VirtualItemDeletedEvent>(OnVirtualItemDeleted);
         SubscribeLocalEvent<CarryingComponent, BeforeThrowEvent>(OnThrow);
@@ -82,24 +76,6 @@ public sealed class CarryingSystem : EntitySystem
         SubscribeLocalEvent<BeingCarriedComponent, EscapeInventoryEvent>(OnEscapeDrop); // Goob
         SubscribeLocalEvent<CarriableComponent, CarryDoAfterEvent>(OnDoAfter);
         SubscribeLocalEvent<BeingCarriedComponent, EntityTerminatingEvent>(OnDelete);
-    }
-
-    private void AddCarryVerb(Entity<CarriableComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
-    {
-        var user = args.User;
-        var target = args.Target;
-        if (!args.CanInteract || !args.CanAccess || user == target)
-            return;
-
-        if (!CanCarry(user, ent))
-            return;
-
-        args.Verbs.Add(new AlternativeVerb()
-        {
-            Act = () => StartCarryDoAfter(user, ent),
-            Text = Loc.GetString("carry-verb"),
-            Priority = 2
-        });
     }
 
     private void AddInsertCarriedVerb(Entity<CarryingComponent> ent, ref GetVerbsEvent<InnateVerb> args)
@@ -164,6 +140,9 @@ public sealed class CarryingSystem : EntitySystem
 
     private void OnParentChanged(Entity<CarryingComponent> ent, ref EntParentChangedMessage args)
     {
+        // Goob edit: the server already networks the drop, and Carried may not be resolvable on the client yet.
+        if (_timing.ApplyingState)
+            return;
         var xform = Transform(ent);
         if (xform.MapUid != args.OldMapId)
             return;
@@ -177,6 +156,10 @@ public sealed class CarryingSystem : EntitySystem
 
     private void OnMobStateChanged(Entity<CarryingComponent> ent, ref MobStateChangedEvent args)
     {
+        // Goob edit: this fires from DamageableHandleState while applying server state, where Carried can be
+        // EntityUid.Invalid (not in PVS). The server networks the drop itself.
+        if (_timing.ApplyingState)
+            return;
         DropCarried(ent, ent.Comp.Carried);
     }
 
@@ -197,6 +180,9 @@ public sealed class CarryingSystem : EntitySystem
         var targetParent = Transform(target).ParentUid;
 
         var carrier = ent.Comp.Carrier;
+        if (ent.Comp.Piggyback) // Goob
+            return;
+
         if (target != carrier && targetParent != carrier && targetParent != ent.Owner)
             args.Cancelled = true;
     }
@@ -213,7 +199,7 @@ public sealed class CarryingSystem : EntitySystem
 
     private void OnInteractedWith(Entity<BeingCarriedComponent> ent, ref GettingInteractedWithAttemptEvent args)
     {
-        if (args.Uid != ent.Comp.Carrier)
+        if (args.Uid != ent.Comp.Carrier && !ent.Comp.Piggyback) // Goob
             args.Cancelled = true;
     }
 
@@ -257,8 +243,10 @@ public sealed class CarryingSystem : EntitySystem
             return;
         }
 
-        if (!HasComp<KnockedDownComponent>(carried))
+        if (!HasComp<KnockedDownComponent>(carried) && HasComp<StandingStateComponent>(carried)) // Goob
             length *= 2f;
+
+        length *= carried.Comp.PickupDurationMultiplier; // Goob
 
         var ev = new CarryDoAfterEvent();
         var args = new DoAfterArgs(EntityManager, carrier, length, ev, carried, target: carried)
@@ -274,7 +262,7 @@ public sealed class CarryingSystem : EntitySystem
         _popup.PopupEntity(Loc.GetString("carry-started", ("carrier", carrier)), carried, carried);
     }
 
-    private void Carry(EntityUid carrier, EntityUid carried)
+    private void Carry(EntityUid carrier, EntityUid carried, bool piggyback = false) // Goob
     {
         if (TryComp<PullableComponent>(carried, out var pullable))
             _pulling.TryStopPull(carried, pullable);
@@ -287,13 +275,16 @@ public sealed class CarryingSystem : EntitySystem
 
         var carryingComp = EnsureComp<CarryingComponent>(carrier);
         carryingComp.Carried = carried;
+        carryingComp.Piggyback = piggyback; // Goob
         Dirty(carrier, carryingComp);
         var carriedComp = EnsureComp<BeingCarriedComponent>(carried);
         carriedComp.Carrier = carrier;
+        carriedComp.Piggyback = piggyback; // Goob
         Dirty(carried, carriedComp);
-        EnsureComp<KnockedDownComponent>(carried);
+        if (!piggyback && HasComp<StandingStateComponent>(carried)) // Goob
+            EnsureComp<KnockedDownComponent>(carried);
 
-        ApplyCarrySlowdown(carrier, carried);
+        ApplyCarrySlowdown(carrier, carried, piggyback); // Goob
 
         _actionBlocker.UpdateCanMove(carried);
 
@@ -334,6 +325,9 @@ public sealed class CarryingSystem : EntitySystem
 
     private void Drop(EntityUid carried)
     {
+        // Goob edit: carried can be invalid/deleted (e.g. out of PVS on the client), nothing to drop then.
+        if (TerminatingOrDeleted(carried))
+            return;
         RemComp<BeingCarriedComponent>(carried);
         RemComp<KnockedDownComponent>(carried); // TODO SHITMED: make sure this doesnt let you make someone with no legs walk
         _actionBlocker.UpdateCanMove(carried);
@@ -341,15 +335,15 @@ public sealed class CarryingSystem : EntitySystem
         _standingState.Stand(carried);
     }
 
-    private void ApplyCarrySlowdown(EntityUid carrier, EntityUid carried)
+    private void ApplyCarrySlowdown(EntityUid carrier, EntityUid carried, bool piggyback = false) // Goob
     {
-        var massRatio = _contests.MassContest(carrier, carried);
+        var massRatio = _contests.MassContest(carrier, GetCarryMassSource(carried)); // Goob
 
         if (massRatio == 0)
             massRatio = 1;
 
         var massRatioSq = Math.Pow(massRatio, 2);
-        var modifier = (1 - (0.15 / massRatioSq));
+        var modifier = (1 - ((piggyback ? PiggybackSlowdown : 0.15) / massRatioSq)); // Goob
         modifier = Math.Max(0.1, modifier);
         _slowdown.SetModifier(carrier, (float) modifier);
     }
@@ -365,6 +359,7 @@ public sealed class CarryingSystem : EntitySystem
             // no tower of spacemen or stack overflow
             !HasComp<BeingCarriedComponent>(carrier) &&
             !HasComp<BeingCarriedComponent>(carried) &&
+            CanCarryGoob(carried) && // Goob
             // finally check that there are enough free hands
             _hands.CountFreeHands(carrier) >= carried.Comp.FreeHandsRequired;
     }
@@ -373,8 +368,12 @@ public sealed class CarryingSystem : EntitySystem
     {
         var length = TimeSpan.FromSeconds(3);
 
-        var mod = _contests.MassContest(carried, carrier);
+        var mod = _contests.MassContest(GetCarryMassSource(carried), carrier); // Goob
         length *= mod;
+
+        var ev = new ModifyCarryDurationEvent(carried); // Goob
+        RaiseLocalEvent(carrier, ref ev); // Goob
+        length *= ev.Multiplier; // Goob
 
         return length;
     }
@@ -405,7 +404,7 @@ public sealed class CarryingSystem : EntitySystem
             }
 
             // Make sure the carried entity is always centered relative to the carrier, as gravity pulls can offset it otherwise
-            _transform.SetLocalPosition(carried, Vector2.Zero);
+            _transform.SetLocalPosition(carried, comp.Piggyback ? PiggybackOffset : Vector2.Zero); // Goob
         }
     }
 }
